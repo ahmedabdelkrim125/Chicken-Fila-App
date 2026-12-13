@@ -51,10 +51,11 @@ class _CircleRevealClipper extends CustomClipper<Path> {
   Path getClip(Size size) {
     final radius =
         sqrt(size.width * size.width + size.height * size.height) /
-            2 *
-            visibility;
-    return Path()
-      ..addOval(Rect.fromCircle(center: size.center(Offset.zero), radius: radius));
+        2 *
+        visibility;
+    return Path()..addOval(
+      Rect.fromCircle(center: size.center(Offset.zero), radius: radius),
+    );
   }
 
   @override

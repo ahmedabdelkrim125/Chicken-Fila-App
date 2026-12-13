@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/const/app_text_styles.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../data/onboarding_items.dart';
 import 'rise_in.dart';
@@ -45,7 +45,7 @@ class OnboardingSlide extends StatelessWidget {
           child: Text(
             item.title,
             textAlign: TextAlign.center,
-            style: AppTextStyles.onboardingTitle,
+            style: AppTextStyles.onboardingTitle(context),
           ),
         ),
         SizedBox(height: 8.h),
@@ -54,7 +54,7 @@ class OnboardingSlide extends StatelessWidget {
           child: Text(
             item.subtitle,
             textAlign: TextAlign.center,
-            style: AppTextStyles.onboardingSubtitle,
+            style: AppTextStyles.onboardingSubtitle(context),
           ),
         ),
       ],

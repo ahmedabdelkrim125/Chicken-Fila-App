@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
-import '../../core/const/app_colors.dart';
+import '../../core/theme/app_colors.dart';
 import '../../core/routing/app_routes.dart';
 import 'widgets/animated_logo.dart';
 import 'widgets/splash_background.dart';
@@ -34,9 +34,9 @@ class _SplashPageState extends State<SplashPage> {
 
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      backgroundColor: AppColors.background,
-      body: Stack(
+    return Scaffold(
+      backgroundColor: context.palette.splashBackground,
+      body: const Stack(
         children: [
           SplashBackground(),
           Align(alignment: Alignment(0, -0.34), child: AnimatedLogo()),

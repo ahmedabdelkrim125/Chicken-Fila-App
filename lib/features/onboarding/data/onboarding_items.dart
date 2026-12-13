@@ -1,4 +1,5 @@
 import '../../../core/const/app_images.dart';
+import '../../../core/l10n/app_localizations.dart';
 
 class OnboardingItem {
   final String image;
@@ -12,20 +13,26 @@ class OnboardingItem {
   });
 }
 
-const List<OnboardingItem> onboardingItems = [
+const List<String> onboardingImages = [
+  AppImages.onboarding1,
+  AppImages.onboarding2,
+  AppImages.onboarding3,
+];
+
+List<OnboardingItem> localizedOnboardingItems(AppLocalizations l10n) => [
   OnboardingItem(
     image: AppImages.onboarding1,
-    title: 'اطلب وجبتك في ثواني',
-    subtitle: 'اختار من المنيو اللي يعجبك وضيفه للسلة وتابع طلبك لحد ما يوصلك',
+    title: l10n.onboardingTitle1,
+    subtitle: l10n.onboardingSubtitle1,
   ),
   OnboardingItem(
     image: AppImages.onboarding2,
-    title: 'ساندوتشات مقرمشة وطازة',
-    subtitle: 'بنحضّرها لحظة طلبك بأجود المكونات وصوص مخصوص يخليك تطلبها تاني',
+    title: l10n.onboardingTitle2,
+    subtitle: l10n.onboardingSubtitle2,
   ),
   OnboardingItem(
     image: AppImages.onboarding3,
-    title: 'كل اللي نفسك فيه في مكان واحد',
-    subtitle: 'بطاطس وكريسبي ومشروبات وصوصات متنوعة تكمل بيها وجبتك',
+    title: l10n.onboardingTitle3,
+    subtitle: l10n.onboardingSubtitle3,
   ),
 ];

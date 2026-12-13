@@ -1,8 +1,13 @@
 import 'package:flutter/material.dart';
-import '../../core/const/app_text_styles.dart';
+
+import '../../core/l10n/app_localizations.dart';
+import '../../core/routing/app_routes.dart';
+import '../../core/theme/app_colors.dart';
+import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/responsive_extension.dart';
+import '../../core/widgets/app_button.dart';
+import '../../core/widgets/app_preferences_bar.dart';
 import 'data/onboarding_items.dart';
-import 'widgets/onboarding_button.dart';
 import 'widgets/onboarding_dots.dart';
 import 'widgets/onboarding_slide.dart';
 
@@ -22,29 +27,31 @@ class _OnboardingPageState extends State<OnboardingPage>
   int? _from;
   double _dirX = 1;
 
-  int get _last => onboardingItems.length - 1;
+  int get _last => onboardingImages.length - 1;
 
   @override
   void initState() {
     super.initState();
-    _transition = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 200),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed) {
-          setState(() => _from = null);
-          _progress.forward(from: 0);
-        }
-      });
+    _transition =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 1100),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed) {
+            setState(() => _from = null);
+            _progress.forward(from: 0);
+          }
+        });
 
-    _progress = AnimationController(
-      vsync: this,
-      duration: const Duration(milliseconds: 5000),
-    )..addStatusListener((status) {
-        if (status == AnimationStatus.completed && _index < _last) {
-          _go(_index + 1);
-        }
-      });
+    _progress =
+        AnimationController(
+          vsync: this,
+          duration: const Duration(milliseconds: 5000),
+        )..addStatusListener((status) {
+          if (status == AnimationStatus.completed && _index < _last) {
+            _go(_index + 1);
+          }
+        });
 
     _transition.forward();
   }
@@ -52,8 +59,8 @@ class _OnboardingPageState extends State<OnboardingPage>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    for (final item in onboardingItems) {
-      precacheImage(AssetImage(item.image), context);
+    for (final path in onboardingImages) {
+      precacheImage(AssetImage(path), context);
     }
   }
 
@@ -79,7 +86,9 @@ class _OnboardingPageState extends State<OnboardingPage>
     _transition.forward(from: 0);
   }
 
-  void _finish() {}
+  void _finish() {
+    Navigator.of(context).pushReplacementNamed(AppRoutes.login);
+  }
 
   void _onButton() {
     if (_index == _last) {
@@ -99,10 +108,12 @@ class _OnboardingPageState extends State<OnboardingPage>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final items = localizedOnboardingItems(l10n);
     final isLast = _index == _last;
 
     return Scaffold(
-      backgroundColor: Colors.white,
+      backgroundColor: context.palette.scaffoldBackground,
       body: GestureDetector(
         behavior: HitTestBehavior.opaque,
         onHorizontalDragEnd: _onDragEnd,
@@ -111,18 +122,24 @@ class _OnboardingPageState extends State<OnboardingPage>
             padding: EdgeInsets.fromLTRB(24.w, 8.h, 24.w, 20.h),
             child: Column(
               children: [
-                Align(
-                  alignment: AlignmentDirectional.centerEnd,
-                  child: Visibility(
-                    visible: !isLast,
-                    maintainSize: true,
-                    maintainAnimation: true,
-                    maintainState: true,
-                    child: TextButton(
-                      onPressed: _finish,
-                      child: Text('تخطي', style: AppTextStyles.skip),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    const AppPreferencesBar(),
+                    Visibility(
+                      visible: !isLast,
+                      maintainSize: true,
+                      maintainAnimation: true,
+                      maintainState: true,
+                      child: TextButton(
+                        onPressed: _finish,
+                        child: Text(
+                          l10n.skip,
+                          style: AppTextStyles.skip(context),
+                        ),
+                      ),
                     ),
-                  ),
+                  ],
                 ),
                 Expanded(
                   child: AnimatedBuilder(
@@ -135,22 +152,25 @@ class _OnboardingPageState extends State<OnboardingPage>
                         children: [
                           if (from != null)
                             OnboardingSlide(
-                              item: onboardingItems[from],
+                              item: items[from],
                               entering: false,
                               dirX: _dirX,
-                              image: 1 -
+                              image:
+                                  1 -
                                   const Interval(
                                     0,
                                     0.55,
                                     curve: Curves.easeInCubic,
                                   ).transform(t),
-                              title: 1 -
+                              title:
+                                  1 -
                                   const Interval(
                                     0.05,
                                     0.4,
                                     curve: Curves.easeInCubic,
                                   ).transform(t),
-                              subtitle: 1 -
+                              subtitle:
+                                  1 -
                                   const Interval(
                                     0,
                                     0.35,
@@ -158,7 +178,7 @@ class _OnboardingPageState extends State<OnboardingPage>
                                   ).transform(t),
                             ),
                           OnboardingSlide(
-                            item: onboardingItems[_index],
+                            item: items[_index],
                             entering: true,
                             dirX: _dirX,
                             image: const Interval(
@@ -186,14 +206,14 @@ class _OnboardingPageState extends State<OnboardingPage>
                 AnimatedBuilder(
                   animation: _progress,
                   builder: (context, _) => OnboardingDots(
-                    count: onboardingItems.length,
+                    count: items.length,
                     index: _index,
                     progress: _progress.value,
                   ),
                 ),
                 SizedBox(height: 22.h),
-                OnboardingButton(
-                  label: isLast ? 'ابدأ الآن' : 'التالي',
+                AppButton(
+                  label: isLast ? l10n.startNow : l10n.next,
                   onPressed: _onButton,
                 ),
               ],
