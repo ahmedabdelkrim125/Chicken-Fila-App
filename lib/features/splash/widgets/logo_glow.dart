@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import '../../../core/const/app_colors.dart';
+import '../../../core/theme/app_colors.dart';
 
 class LogoGlow extends StatelessWidget {
   final double size;
@@ -18,6 +18,7 @@ class LogoGlow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final palette = context.palette;
     final wave = 1 + 0.06 * sin(pulse * 2 * pi);
     final opacity = (0.45 * appear).clamp(0.0, 1.0);
 
@@ -30,9 +31,9 @@ class LogoGlow extends StatelessWidget {
           shape: BoxShape.circle,
           gradient: RadialGradient(
             colors: [
-              AppColors.accent.withOpacity(opacity),
-              AppColors.primary.withOpacity(opacity * 0.35),
-              AppColors.primary.withOpacity(0),
+              palette.accent.withValues(alpha: opacity),
+              palette.primary.withValues(alpha: opacity * 0.35),
+              palette.primary.withValues(alpha: 0),
             ],
             stops: const [0, 0.55, 1],
           ),

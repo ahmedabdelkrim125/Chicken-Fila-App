@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../../core/const/app_colors.dart';
-import '../../../core/const/app_text_styles.dart';
+import '../../../core/theme/app_colors.dart';
+import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/responsive_extension.dart';
 
 class OnboardingButton extends StatelessWidget {
@@ -22,7 +22,7 @@ class OnboardingButton extends StatelessWidget {
       child: ElevatedButton(
         onPressed: onPressed,
         style: ElevatedButton.styleFrom(
-          backgroundColor: AppColors.primary,
+          backgroundColor: context.palette.primary,
           foregroundColor: Colors.white,
           elevation: 0,
           shape: RoundedRectangleBorder(
@@ -31,11 +31,7 @@ class OnboardingButton extends StatelessWidget {
         ),
         child: AnimatedSwitcher(
           duration: const Duration(milliseconds: 250),
-          child: Text(
-            label,
-            key: ValueKey(label),
-            style: AppTextStyles.button,
-          ),
+          child: Text(label, key: ValueKey(label), style: AppTextStyles.button),
         ),
       ),
     );
