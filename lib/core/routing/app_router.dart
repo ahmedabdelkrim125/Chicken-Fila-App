@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../features/auth/forgot_password/forgot_password_page.dart';
 import '../../features/auth/login/login_page.dart';
 import '../../features/auth/signup/signup_page.dart';
+import '../../features/main/main_shell_page.dart';
 import '../../features/onboarding/onboarding_page.dart';
 import '../../features/splash/splash_page.dart';
 import 'app_routes.dart';
@@ -19,6 +20,8 @@ class AppRouter {
         return _slideFade(const SignupPage(), settings);
       case AppRoutes.forgotPassword:
         return _slideFade(const ForgotPasswordPage(), settings);
+      case AppRoutes.main:
+        return _fade(const MainShellPage(), settings, 450);
       case AppRoutes.splash:
       default:
         return _fade(const SplashPage(), settings, 600);

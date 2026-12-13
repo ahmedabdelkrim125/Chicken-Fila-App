@@ -6,10 +6,7 @@ class AppLocalizations {
 
   const AppLocalizations(this.locale);
 
-  static const List<Locale> supportedLocales = [
-    Locale('ar'),
-    Locale('en'),
-  ];
+  static const List<Locale> supportedLocales = [Locale('ar'), Locale('en')];
 
   static const LocalizationsDelegate<AppLocalizations> delegate =
       _AppLocalizationsDelegate();
@@ -60,8 +57,7 @@ class AppLocalizations {
       'noAccountPrompt': 'معندكش حساب؟',
       'createAccountLink': 'أنشئ حساب جديد',
       'signupTitle': 'إنشاء حساب جديد',
-      'signupSubtitle':
-          'انضم لعيلة تشيكن فيلا واطلب وجبتك المفضلة في ثواني',
+      'signupSubtitle': 'انضم لعيلة تشيكن فيلا واطلب وجبتك المفضلة في ثواني',
       'nameLabel': 'الاسم',
       'nameHint': 'اكتب اسمك',
       'phoneLabel': 'رقم الموبايل',
@@ -92,6 +88,40 @@ class AppLocalizations {
       'passwordNeedsLetterAndDigit': 'كلمة السر لازم تحتوي على حروف وأرقام',
       'confirmPasswordRequired': 'من فضلك أكد كلمة السر',
       'passwordsDoNotMatch': 'كلمتا السر غير متطابقتين',
+      'navHome': 'الرئيسية',
+      'navCart': 'السلة',
+      'navOrders': 'طلباتي',
+      'navProfile': 'حسابي',
+      'homeGreeting': 'أهلاً، أحمد',
+      'deliverTo': 'التوصيل إلى',
+      'chooseLocationTitle': 'حدد عنوان التوصيل',
+      'locationCityLabel': 'المدينة / المنطقة',
+      'locationCityHint': 'مثال: مصر، الشيخ زايد - الحي الأول',
+      'locationStreetLabel': 'الشارع / العمارة',
+      'locationStreetHint': 'مثال: شارع التحرير، عمارة 12',
+      'locationDetailsLabel': 'تفاصيل إضافية (اختياري)',
+      'locationDetailsHint': 'الدور، الشقة، أو علامة مميزة',
+      'confirmLocation': 'تأكيد العنوان',
+      'locationFieldRequired': 'من فضلك اكتب هذا البيان',
+      'locationPresetCityStars': 'أكتوبر - سيتي ستارز',
+      'locationPresetFirstDistrict': 'أكتوبر - الحي الأول',
+      'locationPresetZayed': 'الشيخ زايد - الحي الأول',
+      'locationPresetHosary': 'أكتوبر - ميدان الحصري',
+      'homeSearchPrompt': 'نفسك تاكل إيه النهارده؟',
+      'searchHint': 'ابحث عن وجبتك المفضلة...',
+      'cartTooltip': 'السلة',
+      'notificationsTooltip': 'الإشعارات',
+      'filterTooltip': 'فلترة',
+      'noNotificationsYet': 'مفيش إشعارات جديدة دلوقتي',
+      'filterComingSoon': 'سيتم ربط الفلاتر بقائمة الطعام قريباً',
+      'categoriesTitle': 'فئات الأكل',
+      'selectedCategoryPrefix': 'الفئة المختارة:',
+      'catBurgers': 'برجر',
+      'catCrispy': 'كريسبي',
+      'catMeals': 'وجبات',
+      'catSandwiches': 'ساندوتشات',
+      'catFries': 'بطاطس',
+      'catDrinks': 'مشروبات',
     },
     'en': {
       'appName': 'Chicken Fila City Stars',
@@ -157,6 +187,40 @@ class AppLocalizations {
           'Password must include letters and numbers',
       'confirmPasswordRequired': 'Please confirm your password',
       'passwordsDoNotMatch': 'Passwords do not match',
+      'navHome': 'Home',
+      'navCart': 'Cart',
+      'navOrders': 'Orders',
+      'navProfile': 'Profile',
+      'homeGreeting': 'Hello, Ahmed',
+      'deliverTo': 'Deliver to',
+      'chooseLocationTitle': 'Set Delivery Location',
+      'locationCityLabel': 'City / Area',
+      'locationCityHint': 'e.g. Egypt, Sheikh Zayed - 1st District',
+      'locationStreetLabel': 'Street / Building',
+      'locationStreetHint': 'e.g. El Tahrir St, Building 12',
+      'locationDetailsLabel': 'Extra Details (Optional)',
+      'locationDetailsHint': 'Floor, apartment, or landmark',
+      'confirmLocation': 'Confirm Location',
+      'locationFieldRequired': 'Please enter this field',
+      'locationPresetCityStars': 'October - City Stars',
+      'locationPresetFirstDistrict': 'October - 1st District',
+      'locationPresetZayed': 'Sheikh Zayed - 1st District',
+      'locationPresetHosary': 'October - El Hosary',
+      'homeSearchPrompt': 'What are you craving today?',
+      'searchHint': 'Search your favorite meal...',
+      'cartTooltip': 'Cart',
+      'notificationsTooltip': 'Notifications',
+      'filterTooltip': 'Filter',
+      'noNotificationsYet': 'No new notifications right now',
+      'filterComingSoon': 'Menu filters will connect once menu items are added',
+      'categoriesTitle': 'Food Categories',
+      'selectedCategoryPrefix': 'Selected:',
+      'catBurgers': 'Burgers',
+      'catCrispy': 'Crispy',
+      'catMeals': 'Meals',
+      'catSandwiches': 'Sandwiches',
+      'catFries': 'Fries',
+      'catDrinks': 'Drinks',
     },
   };
 
@@ -224,6 +288,42 @@ class AppLocalizations {
       _text('passwordNeedsLetterAndDigit');
   String get confirmPasswordRequired => _text('confirmPasswordRequired');
   String get passwordsDoNotMatch => _text('passwordsDoNotMatch');
+  String get navHome => _text('navHome');
+  String get navCart => _text('navCart');
+  String get navOrders => _text('navOrders');
+  String get navProfile => _text('navProfile');
+  String get homeGreeting => _text('homeGreeting');
+  String get deliverTo => _text('deliverTo');
+  String get chooseLocationTitle => _text('chooseLocationTitle');
+  String get locationCityLabel => _text('locationCityLabel');
+  String get locationCityHint => _text('locationCityHint');
+  String get locationStreetLabel => _text('locationStreetLabel');
+  String get locationStreetHint => _text('locationStreetHint');
+  String get locationDetailsLabel => _text('locationDetailsLabel');
+  String get locationDetailsHint => _text('locationDetailsHint');
+  String get confirmLocation => _text('confirmLocation');
+  String get locationFieldRequired => _text('locationFieldRequired');
+  List<String> get locationPresets => [
+        _text('locationPresetCityStars'),
+        _text('locationPresetFirstDistrict'),
+        _text('locationPresetZayed'),
+        _text('locationPresetHosary'),
+      ];
+  String get homeSearchPrompt => _text('homeSearchPrompt');
+  String get searchHint => _text('searchHint');
+  String get cartTooltip => _text('cartTooltip');
+  String get notificationsTooltip => _text('notificationsTooltip');
+  String get filterTooltip => _text('filterTooltip');
+  String get noNotificationsYet => _text('noNotificationsYet');
+  String get filterComingSoon => _text('filterComingSoon');
+  String get categoriesTitle => _text('categoriesTitle');
+  String get selectedCategoryPrefix => _text('selectedCategoryPrefix');
+  String get catBurgers => _text('catBurgers');
+  String get catCrispy => _text('catCrispy');
+  String get catMeals => _text('catMeals');
+  String get catSandwiches => _text('catSandwiches');
+  String get catFries => _text('catFries');
+  String get catDrinks => _text('catDrinks');
 }
 
 class _AppLocalizationsDelegate

@@ -50,7 +50,9 @@ class _LoadingDialogContent extends StatelessWidget {
               ),
             ),
             SizedBox(width: 16.w),
-            Flexible(child: Text(message, style: AppTextStyles.loading(context))),
+            Flexible(
+              child: Text(message, style: AppTextStyles.loading(context)),
+            ),
           ],
         ),
       ),

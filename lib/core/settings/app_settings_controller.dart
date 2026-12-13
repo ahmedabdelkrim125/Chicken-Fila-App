@@ -7,8 +7,8 @@ class AppSettingsController extends ChangeNotifier {
   AppSettingsController({
     ThemeMode initialThemeMode = ThemeMode.system,
     Locale initialLocale = const Locale('ar'),
-  })  : _themeMode = initialThemeMode,
-        _locale = initialLocale;
+  }) : _themeMode = initialThemeMode,
+       _locale = initialLocale;
 
   ThemeMode get themeMode => _themeMode;
   Locale get locale => _locale;
