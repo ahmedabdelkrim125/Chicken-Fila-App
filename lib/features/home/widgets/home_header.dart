@@ -5,6 +5,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../cart/cart_controller.dart';
 import 'home_header_icon_button.dart';
 
 class HomeHeader extends StatelessWidget {
@@ -41,11 +42,8 @@ class HomeHeader extends StatelessWidget {
             height: 46.w,
             decoration: BoxDecoration(
               shape: BoxShape.circle,
-              color: palette.fieldFill,
-              border: Border.all(
-                color: palette.primary.withValues(alpha: 0.3),
-                width: 1.5,
-              ),
+              color: Colors.white,
+              border: Border.all(color: palette.accent, width: 2),
             ),
             child: ClipOval(
               child: avatarAsset != null
@@ -65,10 +63,9 @@ class HomeHeader extends StatelessWidget {
             children: [
               Text(
                 l10n.homeGreeting,
-                style: AppTextStyles.authTitle(context).copyWith(
-                  fontSize: 18.sp,
-                  height: 1.25,
-                ),
+                style: AppTextStyles.authTitle(
+                  context,
+                ).copyWith(color: Colors.white, fontSize: 20.sp, height: 1.25),
               ),
               SizedBox(height: 2.h),
               InkWell(
@@ -81,8 +78,8 @@ class HomeHeader extends StatelessWidget {
                     children: [
                       Icon(
                         SolarIconsOutline.mapPoint,
-                        size: 15.w,
-                        color: palette.primary,
+                        size: 16.w,
+                        color: palette.accent,
                       ),
                       SizedBox(width: 4.w),
                       Flexible(
@@ -91,9 +88,9 @@ class HomeHeader extends StatelessWidget {
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
                           style: AppTextStyles.body(context).copyWith(
-                            color: palette.text,
+                            color: Colors.white,
                             fontWeight: FontWeight.w700,
-                            fontSize: 12.5.sp,
+                            fontSize: 13.5.sp,
                           ),
                         ),
                       ),
@@ -101,7 +98,7 @@ class HomeHeader extends StatelessWidget {
                       Icon(
                         SolarIconsOutline.altArrowDown,
                         size: 15.w,
-                        color: palette.textSecondary,
+                        color: Colors.white70,
                       ),
                     ],
                   ),
@@ -114,10 +111,14 @@ class HomeHeader extends StatelessWidget {
         Row(
           mainAxisSize: MainAxisSize.min,
           children: [
-            HomeHeaderIconButton(
-              icon: SolarIconsOutline.cartLargeMinimalistic,
-              tooltip: l10n.cartTooltip,
-              onTap: onCartTap,
+            ListenableBuilder(
+              listenable: CartController.instance,
+              builder: (context, _) => HomeHeaderIconButton(
+                icon: SolarIconsOutline.cartLargeMinimalistic,
+                tooltip: l10n.cartTooltip,
+                showDot: CartController.instance.items.isNotEmpty,
+                onTap: onCartTap,
+              ),
             ),
             SizedBox(width: 8.w),
             HomeHeaderIconButton(

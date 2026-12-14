@@ -103,9 +103,9 @@ class _HomeLocationSheetState extends State<HomeLocationSheet> {
                 SizedBox(height: 16.h),
                 Text(
                   l10n.chooseLocationTitle,
-                  style: AppTextStyles.authTitle(context).copyWith(
-                    fontSize: 18.sp,
-                  ),
+                  style: AppTextStyles.authTitle(
+                    context,
+                  ).copyWith(fontSize: 18.sp),
                 ),
                 SizedBox(height: 10.h),
                 Wrap(

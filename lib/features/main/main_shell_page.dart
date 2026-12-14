@@ -3,6 +3,7 @@ import 'package:solar_icons/solar_icons.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
+import '../cart/cart_page.dart';
 import '../home/home_page.dart';
 import 'widgets/app_floating_nav_bar.dart';
 import 'widgets/tab_placeholder_page.dart';
@@ -33,10 +34,7 @@ class _MainShellPageState extends State<MainShellPage> {
                 onCartTap: () => setState(() => _currentIndex = 1),
                 onProfileTap: () => setState(() => _currentIndex = 3),
               ),
-              TabPlaceholderPage(
-                icon: SolarIconsOutline.cartLargeMinimalistic,
-                title: l10n.navCart,
-              ),
+              const CartPage(),
               TabPlaceholderPage(
                 icon: SolarIconsOutline.billList,
                 title: l10n.navOrders,

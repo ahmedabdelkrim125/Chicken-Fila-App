@@ -39,9 +39,5 @@ List<HomeCategory> localizedHomeCategories(AppLocalizations l10n) => [
     name: l10n.catFries,
     imagePath: AppImages.onboarding3,
   ),
-  HomeCategory(
-    id: 'drinks',
-    name: l10n.catDrinks,
-    imagePath: AppImages.logo,
-  ),
+  HomeCategory(id: 'drinks', name: l10n.catDrinks, imagePath: AppImages.logo),
 ];

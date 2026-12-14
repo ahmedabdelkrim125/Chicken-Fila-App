@@ -34,10 +34,9 @@ class HomeHeaderIconButton extends StatelessWidget {
               height: 42.w,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                color: palette.surface,
-                border: Border.all(color: palette.border),
+                color: Colors.white.withValues(alpha: 0.16),
               ),
-              child: Icon(icon, size: 20.w, color: palette.text),
+              child: Icon(icon, size: 20.w, color: Colors.white),
             ),
             if (showDot)
               PositionedDirectional(
@@ -48,8 +47,7 @@ class HomeHeaderIconButton extends StatelessWidget {
                   height: 8.w,
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: palette.primary,
-                    border: Border.all(color: palette.surface, width: 1.5),
+                    color: palette.accent,
                   ),
                 ),
               ),

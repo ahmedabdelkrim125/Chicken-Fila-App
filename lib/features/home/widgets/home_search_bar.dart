@@ -35,9 +35,11 @@ class HomeSearchBar extends StatelessWidget {
       children: [
         Text(
           l10n.homeSearchPrompt,
-          style: AppTextStyles.authTitle(context).copyWith(fontSize: 20.sp),
+          style: AppTextStyles.authTitle(
+            context,
+          ).copyWith(color: Colors.white, fontSize: 25.sp),
         ),
-        SizedBox(height: 10.h),
+        SizedBox(height: 14.h),
         Row(
           children: [
             Expanded(
@@ -51,18 +53,18 @@ class HomeSearchBar extends StatelessWidget {
                   hintText: l10n.searchHint,
                   hintStyle: AppTextStyles.fieldHint(context),
                   filled: true,
-                  fillColor: palette.fieldFill,
+                  fillColor: palette.surface,
                   contentPadding: EdgeInsets.symmetric(
                     horizontal: 16.w,
-                    vertical: 14.h,
+                    vertical: 16.h,
                   ),
                   prefixIcon: Icon(
                     SolarIconsOutline.minimalisticMagnifier,
                     size: 20.w,
                     color: palette.textSecondary,
                   ),
-                  enabledBorder: _border(palette.border),
-                  focusedBorder: _border(palette.primary, 1.5),
+                  enabledBorder: _border(Colors.transparent),
+                  focusedBorder: _border(palette.accent, 2),
                 ),
               ),
             ),
@@ -70,19 +72,19 @@ class HomeSearchBar extends StatelessWidget {
             Tooltip(
               message: l10n.filterTooltip,
               child: InkWell(
-                customBorder: const CircleBorder(),
+                borderRadius: BorderRadius.circular(16.r),
                 onTap: onFilterTap,
                 child: Container(
-                  width: 48.h,
-                  height: 48.h,
+                  width: 52.w,
+                  height: 52.w,
                   decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: palette.primary,
+                    borderRadius: BorderRadius.circular(16.r),
+                    color: palette.accent,
                   ),
                   child: Icon(
                     SolarIconsOutline.tuning_2,
                     size: 21.w,
-                    color: Colors.white,
+                    color: AppColors.primaryDark,
                   ),
                 ),
               ),

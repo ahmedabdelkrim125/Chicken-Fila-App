@@ -14,7 +14,7 @@ import 'package:chicken_fila_city_stars/features/auth/login/login_page.dart';
 import 'package:chicken_fila_city_stars/features/auth/signup/signup_page.dart';
 import 'package:chicken_fila_city_stars/features/auth/widgets/auth_footer.dart';
 import 'package:chicken_fila_city_stars/features/home/home_page.dart';
-import 'package:chicken_fila_city_stars/features/home/widgets/home_categories_dial.dart';
+import 'package:chicken_fila_city_stars/features/home/widgets/home_categories_wheel.dart';
 import 'package:chicken_fila_city_stars/features/home/widgets/home_header.dart';
 import 'package:chicken_fila_city_stars/features/home/widgets/home_location_sheet.dart';
 import 'package:chicken_fila_city_stars/features/home/widgets/home_search_bar.dart';
@@ -407,16 +407,22 @@ void main() {
       expect(find.text('ابحث عن وجبتك المفضلة...'), findsOneWidget);
       expect(find.byIcon(SolarIconsOutline.tuning_2), findsOneWidget);
 
-      // Rotary categories dial renders with initial selected category and down arrow.
-      expect(find.byType(HomeCategoriesDial), findsOneWidget);
-      expect(find.text('الفئة المختارة: برجر'), findsOneWidget);
+      int selectedCategory() => tester
+          .widget<HomeCategoriesWheel>(find.byType(HomeCategoriesWheel))
+          .selectedIndex;
 
-      // Tapping another category rotates dial to it and updates the label.
+      expect(find.byType(HomeCategoriesWheel), findsOneWidget);
+      expect(selectedCategory(), 0);
+
+      await tester.ensureVisible(find.text('كريسبي'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('كريسبي'));
       await tester.pumpAndSettle();
-      expect(find.text('الفئة المختارة: كريسبي'), findsOneWidget);
+      expect(selectedCategory(), 1);
 
       // Open detailed location sheet and enter custom location details.
+      await tester.ensureVisible(find.text('أكتوبر - سيتي ستارز'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('أكتوبر - سيتي ستارز'));
       await tester.pumpAndSettle();
       expect(find.byType(HomeLocationSheet), findsOneWidget);

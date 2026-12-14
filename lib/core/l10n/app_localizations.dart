@@ -115,6 +115,12 @@ class AppLocalizations {
       'noNotificationsYet': 'مفيش إشعارات جديدة دلوقتي',
       'filterComingSoon': 'سيتم ربط الفلاتر بقائمة الطعام قريباً',
       'categoriesTitle': 'فئات الأكل',
+      'popularTitle': 'الأكثر طلباً',
+      'minutes': 'د',
+      'calories': 'سعرة',
+      'emptyCart': 'السلة فاضية، ضيف أكلك من الرئيسية',
+      'total': 'الإجمالي',
+      'currency': 'ج.م',
       'selectedCategoryPrefix': 'الفئة المختارة:',
       'catBurgers': 'برجر',
       'catCrispy': 'كريسبي',
@@ -214,6 +220,12 @@ class AppLocalizations {
       'noNotificationsYet': 'No new notifications right now',
       'filterComingSoon': 'Menu filters will connect once menu items are added',
       'categoriesTitle': 'Food Categories',
+      'popularTitle': 'Most Popular',
+      'minutes': 'min',
+      'calories': 'kcal',
+      'emptyCart': 'Your cart is empty, add food from Home',
+      'total': 'Total',
+      'currency': 'EGP',
       'selectedCategoryPrefix': 'Selected:',
       'catBurgers': 'Burgers',
       'catCrispy': 'Crispy',
@@ -304,11 +316,11 @@ class AppLocalizations {
   String get confirmLocation => _text('confirmLocation');
   String get locationFieldRequired => _text('locationFieldRequired');
   List<String> get locationPresets => [
-        _text('locationPresetCityStars'),
-        _text('locationPresetFirstDistrict'),
-        _text('locationPresetZayed'),
-        _text('locationPresetHosary'),
-      ];
+    _text('locationPresetCityStars'),
+    _text('locationPresetFirstDistrict'),
+    _text('locationPresetZayed'),
+    _text('locationPresetHosary'),
+  ];
   String get homeSearchPrompt => _text('homeSearchPrompt');
   String get searchHint => _text('searchHint');
   String get cartTooltip => _text('cartTooltip');
@@ -316,6 +328,12 @@ class AppLocalizations {
   String get filterTooltip => _text('filterTooltip');
   String get noNotificationsYet => _text('noNotificationsYet');
   String get filterComingSoon => _text('filterComingSoon');
+  String get minutes => _text('minutes');
+  String get calories => _text('calories');
+  String get emptyCart => _text('emptyCart');
+  String get total => _text('total');
+  String get popularTitle => _text('popularTitle');
+  String get currency => _text('currency');
   String get categoriesTitle => _text('categoriesTitle');
   String get selectedCategoryPrefix => _text('selectedCategoryPrefix');
   String get catBurgers => _text('catBurgers');
