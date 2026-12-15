@@ -30,25 +30,18 @@ class AppFloatingNavBar extends StatelessWidget {
       child: AdaptiveContentWrapper(
         alignment: Alignment.bottomCenter,
         child: Container(
-          margin: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.h),
-          padding: EdgeInsets.all(6.w),
+          margin: EdgeInsets.fromLTRB(12.w, 0, 12.w, 14.h),
+          padding: EdgeInsets.all(10.w),
           decoration: BoxDecoration(
             color: palette.primary,
             borderRadius: BorderRadius.circular(40.r),
-            boxShadow: [
-              BoxShadow(
-                color: palette.primary.withValues(alpha: isDark ? 0.35 : 0.28),
-                blurRadius: 20,
-                offset: const Offset(0, 8),
-              ),
-            ],
           ),
           child: GNav(
             selectedIndex: currentIndex,
             onTabChange: onTabChange,
-            gap: 6.w,
-            iconSize: 20.w,
-            padding: EdgeInsets.symmetric(horizontal: 11.w, vertical: 11.h),
+            gap: 8.w,
+            iconSize: 24.w,
+            padding: EdgeInsets.symmetric(horizontal: 16.w, vertical: 14.h),
             duration: const Duration(milliseconds: 350),
             curve: Curves.easeOutCubic,
             tabBorderRadius: 34.r,
@@ -59,7 +52,7 @@ class AppFloatingNavBar extends StatelessWidget {
             hoverColor: Colors.white.withValues(alpha: 0.08),
             textStyle: TextStyle(
               fontFamily: AppTextStyles.bodyFont,
-              fontSize: 13.sp,
+              fontSize: 14.sp,
               fontWeight: FontWeight.w700,
               color: activeColor,
             ),

@@ -33,7 +33,7 @@ class CartPage extends StatelessWidget {
                   sum + product.price * cart.quantityOf(product.id),
             );
             return ListView(
-              padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 110.h),
+              padding: EdgeInsets.fromLTRB(20.w, 16.h, 20.w, 124.h),
               children: [
                 Text(l10n.navCart, style: AppTextStyles.authTitle(context)),
                 SizedBox(height: 16.h),

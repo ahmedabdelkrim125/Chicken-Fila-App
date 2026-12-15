@@ -8,6 +8,7 @@ import '../../../core/widgets/app_snack_bar.dart';
 import 'models/delivery_location.dart';
 import 'models/home_category.dart';
 import 'models/home_product.dart';
+import 'widgets/home_banner_slider.dart';
 import 'widgets/home_categories_wheel.dart';
 import 'widgets/home_header.dart';
 import 'widgets/home_hero.dart';
@@ -29,6 +30,7 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
   final TextEditingController _searchController = TextEditingController();
   DeliveryLocation? _customLocation;
+  final GlobalKey _productsKey = GlobalKey();
   int _selectedCategoryIndex = 0;
 
   @override
@@ -40,6 +42,21 @@ class _HomePageState extends State<HomePage> {
   DeliveryLocation _effectiveLocation(AppLocalizations l10n) {
     return _customLocation ??
         DeliveryLocation(cityArea: l10n.locationPresets.first);
+  }
+
+  void _orderFromBanner(int banner) {
+    const categoryByBanner = [3, 0, 2];
+    setState(() => _selectedCategoryIndex = categoryByBanner[banner]);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      final target = _productsKey.currentContext;
+      if (target == null) return;
+      Scrollable.ensureVisible(
+        target,
+        duration: const Duration(milliseconds: 500),
+        curve: Curves.easeOutCubic,
+        alignment: 0.1,
+      );
+    });
   }
 
   Future<void> _pickLocation() async {
@@ -72,7 +89,7 @@ class _HomePageState extends State<HomePage> {
           AdaptiveContentWrapper(
             child: SingleChildScrollView(
               keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: EdgeInsets.only(bottom: 108.h),
+              padding: EdgeInsets.only(bottom: 122.h),
               child: Column(
                 children: [
                   HomeHero(
@@ -90,7 +107,9 @@ class _HomePageState extends State<HomePage> {
                           AppSnackBar.show(context, l10n.filterComingSoon),
                     ),
                   ),
-                  SizedBox(height: 22.h),
+                  SizedBox(height: 18.h),
+                  HomeBannerSlider(onOrder: _orderFromBanner),
+                  SizedBox(height: 18.h),
                   HomeSectionTitle(title: l10n.categoriesTitle),
                   SizedBox(height: 14.h),
                   HomeCategoriesWheel(
@@ -101,7 +120,7 @@ class _HomePageState extends State<HomePage> {
                     },
                   ),
                   SizedBox(height: 10.h),
-                  HomeSectionTitle(title: l10n.popularTitle),
+                  HomeSectionTitle(key: _productsKey, title: l10n.popularTitle),
                   SizedBox(height: 14.h),
                   HomeProductsStairs(products: products),
                 ],
@@ -113,7 +132,7 @@ class _HomePageState extends State<HomePage> {
             left: 0,
             right: 0,
             height: MediaQuery.paddingOf(context).top,
-            child: const ColoredBox(color: AppColors.primaryDark),
+            child: ColoredBox(color: context.palette.primary),
           ),
         ],
       ),

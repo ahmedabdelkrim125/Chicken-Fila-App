@@ -116,6 +116,7 @@ class AppLocalizations {
       'filterComingSoon': 'سيتم ربط الفلاتر بقائمة الطعام قريباً',
       'categoriesTitle': 'فئات الأكل',
       'popularTitle': 'الأكثر طلباً',
+      'orderNow': 'اطلب الآن',
       'minutes': 'د',
       'calories': 'سعرة',
       'emptyCart': 'السلة فاضية، ضيف أكلك من الرئيسية',
@@ -221,6 +222,7 @@ class AppLocalizations {
       'filterComingSoon': 'Menu filters will connect once menu items are added',
       'categoriesTitle': 'Food Categories',
       'popularTitle': 'Most Popular',
+      'orderNow': 'Order Now',
       'minutes': 'min',
       'calories': 'kcal',
       'emptyCart': 'Your cart is empty, add food from Home',
@@ -332,6 +334,7 @@ class AppLocalizations {
   String get calories => _text('calories');
   String get emptyCart => _text('emptyCart');
   String get total => _text('total');
+  String get orderNow => _text('orderNow');
   String get popularTitle => _text('popularTitle');
   String get currency => _text('currency');
   String get categoriesTitle => _text('categoriesTitle');

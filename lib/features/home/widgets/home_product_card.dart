@@ -31,14 +31,7 @@ class HomeProductCard extends StatelessWidget {
           margin: EdgeInsets.only(top: 48.w),
           padding: EdgeInsets.fromLTRB(12.w, 66.w, 12.w, 12.w),
           decoration: BoxDecoration(
-            color: highlighted ? null : palette.surface,
-            gradient: highlighted
-                ? const LinearGradient(
-                    begin: Alignment.topCenter,
-                    end: Alignment.bottomCenter,
-                    colors: [AppColors.primary, AppColors.primaryDark],
-                  )
-                : null,
+            color: highlighted ? palette.primary : palette.surface,
             borderRadius: BorderRadius.vertical(
               top: Radius.circular(80.r),
               bottom: Radius.circular(24.r),
