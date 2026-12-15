@@ -40,6 +40,7 @@ class _LoginFormState extends State<LoginForm> {
     if (!mounted) return;
     AppLoadingDialog.hide(context);
     AppSnackBar.show(context, l10n.loginSuccess);
+    Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.main, (_) => false);
   }
 
   @override

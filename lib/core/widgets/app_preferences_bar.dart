@@ -46,9 +46,9 @@ class AppPreferencesBar extends StatelessWidget {
                   SizedBox(width: 6.w),
                   Text(
                     l10n.switchLanguageLabel,
-                    style: AppTextStyles.fieldLabel(context).copyWith(
-                      fontSize: 13.sp,
-                    ),
+                    style: AppTextStyles.fieldLabel(
+                      context,
+                    ).copyWith(fontSize: 13.sp),
                   ),
                 ],
               ),

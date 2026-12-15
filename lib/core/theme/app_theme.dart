@@ -5,15 +5,11 @@ import 'app_text_styles.dart';
 class AppTheme {
   AppTheme._();
 
-  static ThemeData get light => _build(
-        brightness: Brightness.light,
-        palette: AppPalette.light,
-      );
+  static ThemeData get light =>
+      _build(brightness: Brightness.light, palette: AppPalette.light);
 
-  static ThemeData get dark => _build(
-        brightness: Brightness.dark,
-        palette: AppPalette.dark,
-      );
+  static ThemeData get dark =>
+      _build(brightness: Brightness.dark, palette: AppPalette.dark);
 
   static ThemeData _build({
     required Brightness brightness,

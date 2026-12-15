@@ -119,8 +119,9 @@ class _TopSnackBarOverlayState extends State<_TopSnackBarOverlay>
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
-    final bgColor =
-        widget.isError ? palette.snackErrorBackground : palette.success;
+    final bgColor = widget.isError
+        ? palette.snackErrorBackground
+        : palette.success;
 
     return Positioned(
       top: MediaQuery.paddingOf(context).top + 12.h,

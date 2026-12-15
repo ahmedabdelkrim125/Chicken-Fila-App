@@ -16,9 +16,7 @@ class SplashBackground extends StatelessWidget {
         children: [
           Image.asset(AppImages.splashBackground, fit: BoxFit.cover),
           if (context.isDarkMode)
-            ColoredBox(
-              color: palette.splashBackground.withValues(alpha: 0.82),
-            ),
+            ColoredBox(color: palette.splashBackground.withValues(alpha: 0.82)),
         ],
       ),
     );
