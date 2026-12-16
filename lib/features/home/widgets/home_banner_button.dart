@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:solar_icons/solar_icons.dart';
 
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
@@ -26,7 +27,7 @@ class HomeBannerButton extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         textDirection: TextDirection.ltr,
         children: [
-          Icon(Icons.chevron_left, size: 18.w),
+          Icon(SolarIconsOutline.arrowLeft, size: 18.w),
           SizedBox(width: 4.w),
           Text(
             context.l10n.orderNow,

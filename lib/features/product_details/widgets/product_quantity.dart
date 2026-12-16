@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:solar_icons/solar_icons.dart';
 
 import '../../../core/theme/app_colors.dart';
-import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/responsive_extension.dart';
 
 class ProductQuantity extends StatelessWidget {
@@ -17,44 +17,52 @@ class ProductQuantity extends StatelessWidget {
     required this.onRemove,
   });
 
+  Widget _button(IconData icon, VoidCallback? onTap, Color color) {
+    return InkResponse(
+      onTap: onTap == null
+          ? null
+          : () {
+              HapticFeedback.lightImpact();
+              onTap();
+            },
+      child: Icon(icon, size: 30.w, color: onTap == null ? color.withValues(alpha: 0.3) : color),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final palette = context.palette;
 
     return Container(
+      padding: EdgeInsets.symmetric(horizontal: 10.w, vertical: 6.w),
       decoration: BoxDecoration(
         color: palette.fieldFill,
-        borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: palette.border),
+        borderRadius: BorderRadius.circular(26.r),
       ),
-      child: Directionality(
-        textDirection: TextDirection.ltr,
-        child: Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            IconButton(
-              onPressed: onRemove,
-              icon: const Icon(SolarIconsOutline.minusCircle),
-              color: palette.primary,
-            ),
-            SizedBox(
-              width: 28.w,
-              child: AnimatedSwitcher(
-                duration: const Duration(milliseconds: 180),
-                child: Text(
-                  '$quantity',
-                  key: ValueKey(quantity),
-                  style: AppTextStyles.fieldLabel(context),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          _button(SolarIconsOutline.minusCircle, onRemove, palette.text),
+          SizedBox(
+            width: 38.w,
+            child: AnimatedSwitcher(
+              duration: const Duration(milliseconds: 200),
+              transitionBuilder: (child, animation) =>
+                  ScaleTransition(scale: animation, child: child),
+              child: Text(
+                '$quantity',
+                key: ValueKey(quantity),
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 18.sp,
+                  fontWeight: FontWeight.w900,
+                  color: palette.text,
                 ),
               ),
             ),
-            IconButton(
-              onPressed: onAdd,
-              icon: const Icon(SolarIconsBold.addCircle),
-              color: palette.primary,
-            ),
-          ],
-        ),
+          ),
+          _button(SolarIconsBold.addCircle, onAdd, palette.primary),
+        ],
       ),
     );
   }

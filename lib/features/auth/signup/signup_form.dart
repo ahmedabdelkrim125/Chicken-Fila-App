@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:solar_icons/solar_icons.dart';
 
+import '../../../core/session/user_session.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/utils/responsive_extension.dart';
@@ -46,6 +47,11 @@ class _SignupFormState extends State<SignupForm> {
     await Future<void>.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     AppLoadingDialog.hide(context);
+    UserSession.instance.update(
+      name: _name.text.trim(),
+      phone: _phone.text.trim(),
+      email: _email.text.trim(),
+    );
     AppSnackBar.show(context, l10n.signupSuccess);
     Navigator.of(
       context,

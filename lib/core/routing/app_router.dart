@@ -5,6 +5,7 @@ import '../../features/auth/login/login_page.dart';
 import '../../features/auth/signup/signup_page.dart';
 import '../../features/cart/cart_page.dart';
 import '../../features/checkout/checkout_page.dart';
+import '../../features/checkout/models/order_receipt.dart';
 import '../../features/checkout/order_success_page.dart';
 import '../../features/main/main_shell_page.dart';
 import '../../features/onboarding/onboarding_page.dart';
@@ -40,7 +41,7 @@ class AppRouter {
         return _slideFade(const CheckoutPage(), settings);
       case AppRoutes.orderSuccess:
         return _fade(
-          OrderSuccessPage(orderId: settings.arguments as String),
+          OrderSuccessPage(receipt: settings.arguments as OrderReceipt),
           settings,
           450,
         );

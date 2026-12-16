@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../../../core/l10n/app_localizations.dart';
+import '../../../core/session/user_session.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/utils/responsive_extension.dart';
 import '../../../core/widgets/app_snack_bar.dart';
@@ -66,6 +67,7 @@ class _HomePageState extends State<HomePage> {
       initialLocation: current,
     );
     if (updated != null && mounted) {
+      UserSession.instance.update(location: updated);
       setState(() => _customLocation = updated);
     }
   }

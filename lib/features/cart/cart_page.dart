@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:solar_icons/solar_icons.dart';
-
 import '../../core/l10n/app_localizations.dart';
 import '../../core/routing/app_routes.dart';
-import '../../core/theme/app_colors.dart';
+import '../../core/widgets/app_button.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/responsive_extension.dart';
 import '../home/models/home_product.dart';
@@ -84,17 +83,11 @@ class CartPage extends StatelessWidget {
                     ),
                   ),
                   SizedBox(height: 16.h),
-                  SizedBox(
-                    height: 56,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
-                        backgroundColor: context.palette.primary,
-                      ),
-                      onPressed: valid
-                          ? () => Navigator.pushNamed(context, AppRoutes.checkout)
-                          : null,
-                      child: Text(l10n.isArabic ? 'استكمال الطلب' : 'Checkout'),
-                    ),
+                  AppButton(
+                    label: l10n.isArabic ? 'استكمال الطلب' : 'Checkout',
+                    onPressed: valid
+                        ? () => Navigator.pushNamed(context, AppRoutes.checkout)
+                        : null,
                   ),
                 ],
               ],

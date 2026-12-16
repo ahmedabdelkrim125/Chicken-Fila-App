@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:solar_icons/solar_icons.dart';
+import '../../../core/session/user_session.dart';
 import '../../../core/l10n/app_localizations.dart';
 import '../../../core/routing/app_routes.dart';
 import '../../../core/theme/app_text_styles.dart';
@@ -39,6 +40,9 @@ class _LoginFormState extends State<LoginForm> {
     await Future<void>.delayed(const Duration(seconds: 2));
     if (!mounted) return;
     AppLoadingDialog.hide(context);
+    if (UserSession.instance.email.isEmpty) {
+      UserSession.instance.update(email: _email.text.trim());
+    }
     AppSnackBar.show(context, l10n.loginSuccess);
     Navigator.of(context).pushNamedAndRemoveUntil(AppRoutes.main, (_) => false);
   }

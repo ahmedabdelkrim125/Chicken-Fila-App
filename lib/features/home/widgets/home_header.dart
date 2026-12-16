@@ -116,7 +116,7 @@ class HomeHeader extends StatelessWidget {
               builder: (context, _) => HomeHeaderIconButton(
                 icon: SolarIconsOutline.cartLargeMinimalistic,
                 tooltip: l10n.cartTooltip,
-                showDot: CartController.instance.items.isNotEmpty,
+                count: CartController.instance.totalQuantity,
                 onTap: onCartTap,
               ),
             ),

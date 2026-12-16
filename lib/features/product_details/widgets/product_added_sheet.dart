@@ -5,6 +5,7 @@ import '../../../core/l10n/app_localizations.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/responsive_extension.dart';
+import '../../../core/widgets/app_button.dart';
 import '../product_details_controller.dart';
 
 enum AddedAction { cart, shopping }
@@ -42,7 +43,7 @@ class ProductAddedSheet extends StatelessWidget {
               ),
               child: Icon(
                 SolarIconsBold.checkCircle,
-                color: AppColors.success,
+                color: palette.success,
                 size: 64.w,
               ),
             ),
@@ -55,27 +56,29 @@ class ProductAddedSheet extends StatelessWidget {
             ListTile(
               contentPadding: EdgeInsets.zero,
               leading: Image.asset(product.imagePath, width: 60.w),
-              title: Text('${controller.quantity} × ${product.name}'),
-              subtitle: Text(options.join(' • ')),
+              title: Text(
+                '${controller.quantity} × ${product.name}',
+                style: AppTextStyles.fieldLabel(context),
+              ),
+              subtitle: Text(
+                options.join(' • '),
+                style: AppTextStyles.body(context).copyWith(fontSize: 13.sp),
+              ),
               trailing: Text(
                 '${controller.total} ${context.l10n.currency}',
                 style: AppTextStyles.link(context),
               ),
             ),
             SizedBox(height: 22.h),
-            SizedBox(
-              width: double.infinity,
-              height: 54,
-              child: FilledButton(
-                style: FilledButton.styleFrom(backgroundColor: palette.primary),
-                onPressed: () => Navigator.pop(context, AddedAction.cart),
-                child: Text(ar ? 'عرض السلة' : 'View cart'),
-              ),
+            AppButton(
+              label: ar ? 'عرض السلة' : 'View cart',
+              onPressed: () => Navigator.pop(context, AddedAction.cart),
             ),
-            SizedBox(height: 8.h),
-            TextButton(
+            SizedBox(height: 12.h),
+            AppButton(
+              label: ar ? 'كمّل تسوق' : 'Continue shopping',
+              outlined: true,
               onPressed: () => Navigator.pop(context, AddedAction.shopping),
-              child: Text(ar ? 'كمّل تسوق' : 'Continue shopping'),
             ),
           ],
         ),

@@ -1,81 +1,110 @@
 import 'package:flutter/material.dart';
-import 'package:solar_icons/solar_icons.dart';
+import 'package:flutter/services.dart';
 
 import '../../core/l10n/app_localizations.dart';
 import '../../core/routing/app_routes.dart';
 import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/responsive_extension.dart';
+import 'models/order_receipt.dart';
+import 'widgets/receipt_paper.dart';
+import 'widgets/receipt_printer.dart';
 
-class OrderSuccessPage extends StatelessWidget {
-  final String orderId;
+class _PrinterCurve extends Curve {
+  const _PrinterCurve();
 
-  const OrderSuccessPage({super.key, required this.orderId});
+  @override
+  double transformInternal(double t) {
+    const ticks = 36.0;
+    final eased = Curves.easeInOutSine.transform(t) * ticks;
+    final whole = eased.floorToDouble();
+    return (whole + Curves.easeOutCubic.transform(eased - whole)) / ticks;
+  }
+}
+
+class OrderSuccessPage extends StatefulWidget {
+  final OrderReceipt receipt;
+
+  const OrderSuccessPage({super.key, required this.receipt});
+
+  @override
+  State<OrderSuccessPage> createState() => _OrderSuccessPageState();
+}
+
+class _OrderSuccessPageState extends State<OrderSuccessPage>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 4200),
+  );
+  late final Animation<double> _slide = CurvedAnimation(
+    parent: _controller,
+    curve: const _PrinterCurve(),
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    _controller.addStatusListener((status) {
+      if (status == AnimationStatus.completed) HapticFeedback.mediumImpact();
+    });
+    Future<void>.delayed(const Duration(milliseconds: 600), () {
+      if (mounted) _controller.forward();
+    });
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  void _home() {
+    Navigator.of(
+      context,
+    ).pushNamedAndRemoveUntil(AppRoutes.main, (_) => false);
+  }
 
   @override
   Widget build(BuildContext context) {
     final ar = context.l10n.isArabic;
-    final palette = context.palette;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Center(
-          child: SingleChildScrollView(
-            padding: EdgeInsets.all(28.w),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TweenAnimationBuilder<double>(
-                  tween: Tween(begin: 0, end: 1),
-                  duration: const Duration(milliseconds: 900),
-                  curve: Curves.elasticOut,
-                  builder: (_, value, child) => Transform.scale(
-                    scale: value,
-                    child: child,
+    return PopScope(
+      canPop: false,
+      child: Scaffold(
+        backgroundColor: context.palette.scaffoldBackground,
+        body: SafeArea(
+          child: AdaptiveContentWrapper(
+            child: SingleChildScrollView(
+              padding: EdgeInsets.fromLTRB(22.w, 20.w, 22.w, 40.w),
+              child: Column(
+                children: [
+                  ReceiptPrinter(
+                    receipt: widget.receipt,
+                    progress: _controller,
+                    arabic: ar,
+                    onHome: _home,
                   ),
-                  child: Container(
-                    padding: EdgeInsets.all(32.w),
-                    decoration: BoxDecoration(
-                      shape: BoxShape.circle,
-                      color: AppColors.success.withValues(alpha: .1),
-                    ),
-                    child: Icon(
-                      SolarIconsBold.checkCircle,
-                      color: AppColors.success,
-                      size: 90.w,
+                  Transform.translate(
+                    offset: Offset(0, -6.w),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(horizontal: 14.w),
+                      child: ClipRect(
+                        child: AnimatedBuilder(
+                          animation: _slide,
+                          builder: (context, child) => FractionalTranslation(
+                            translation: Offset(0, _slide.value - 1),
+                            child: child,
+                          ),
+                          child: ReceiptPaper(
+                            receipt: widget.receipt,
+                            arabic: ar,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
-                ),
-                SizedBox(height: 32.h),
-                Text(
-                  ar ? 'اكتمل الطلب التجريبي' : 'Demo order completed',
-                  style: AppTextStyles.authTitle(context),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: 14.h),
-                Text(orderId, style: AppTextStyles.link(context)),
-                SizedBox(height: 16.h),
-                Text(
-                  ar
-                      ? 'تمت تجربة خطوات الطلب بنجاح. لم يتم إرسال طلب حقيقي للمطعم أو خصم أي مبلغ.'
-                      : 'The demo is complete. No order was sent or payment taken.',
-                  textAlign: TextAlign.center,
-                  style: AppTextStyles.body(context),
-                ),
-                SizedBox(height: 40.h),
-                SizedBox(
-                  width: double.infinity,
-                  height: 56,
-                  child: FilledButton(
-                    style: FilledButton.styleFrom(backgroundColor: palette.primary),
-                    onPressed: () => Navigator.of(context).pushNamedAndRemoveUntil(
-                      AppRoutes.main,
-                      (_) => false,
-                    ),
-                    child: Text(ar ? 'العودة للرئيسية' : 'Back to home'),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),
